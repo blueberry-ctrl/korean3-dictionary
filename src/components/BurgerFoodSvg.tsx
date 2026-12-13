@@ -238,3 +238,231 @@ export function IngredientArtSvg({ kind, compact = false }: IngredientArtProps) 
       );
   }
 }
+
+interface FriesMachineSvgProps {
+  state: 'idle' | 'cooking' | 'ready' | 'collected' | 'burnt';
+  needsFries: boolean;
+}
+
+export function FriesMachineSvg({ state, needsFries }: FriesMachineSvgProps) {
+  const isCooking = needsFries && state === 'cooking';
+  const isReady = needsFries && state === 'ready';
+  const isCollected = needsFries && state === 'collected';
+  const isBurnt = needsFries && state === 'burnt';
+
+  const ledColor = !needsFries
+    ? '#cbd5e1'
+    : isBurnt
+      ? '#ef4444'
+      : isReady || isCollected
+        ? '#10b981'
+        : isCooking
+          ? '#f97316'
+          : '#fbbf24';
+
+  const basketOffsetY = isCooking ? 12 : isBurnt ? 6 : isReady ? -5 : 0;
+  const fryFill = isBurnt ? '#451a03' : '#fde047';
+  const fryStroke = isBurnt ? '#1c1917' : '#b45309';
+
+  return (
+    <svg
+      viewBox="0 0 184 96"
+      className={`fries-machine-svg fries-machine-svg--${needsFries ? state : 'inactive'}`}
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="fryerBodyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#fffdf7" />
+          <stop offset="55%" stopColor="#fef3c7" />
+          <stop offset="100%" stopColor="#fde68a" />
+        </linearGradient>
+        <linearGradient id="fryerOilGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor={isBurnt ? '#78716c' : '#fcd34d'} />
+          <stop offset="100%" stopColor={isBurnt ? '#44403c' : '#f59e0b'} />
+        </linearGradient>
+        <linearGradient id="fryBoxGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#ff4d6d" />
+          <stop offset="100%" stopColor="#d90429" />
+        </linearGradient>
+      </defs>
+
+      {/* 왼쪽: 귀여운 파스텔 튀김기 본체 */}
+      <g transform="translate(8, 8)">
+        {/* 튀김기 뒷판 & 손잡이 거치대 */}
+        <rect
+          x="10"
+          y="22"
+          width="96"
+          height="58"
+          rx="12"
+          fill="url(#fryerBodyGrad)"
+          stroke="#383e6e"
+          strokeWidth="3"
+        />
+        {/* 튀김기 상단 테두리 (오일 탱크) */}
+        <rect
+          x="16"
+          y="26"
+          width="84"
+          height="24"
+          rx="6"
+          fill="#e2e8f0"
+          stroke="#383e6e"
+          strokeWidth="2.4"
+        />
+        {/* 노릇한 튀김 기름 */}
+        <rect
+          x="19"
+          y="33"
+          width="78"
+          height="15"
+          rx="4"
+          fill="url(#fryerOilGrad)"
+        />
+        <path
+          d="M24 37 Q38 34 52 37 T80 37 T93 37"
+          fill="none"
+          stroke={isBurnt ? '#a8a29e' : '#fef9c3'}
+          strokeWidth="2"
+          strokeLinecap="round"
+          opacity="0.85"
+        />
+
+        {/* 튀김 바구니 + 감자튀김 (상태별 위/아래 이동) */}
+        <g transform={`translate(0, ${basketOffsetY})`} className="fries-basket-group">
+          {/* 바구니 손잡이 */}
+          <path
+            d="M28 18 L12 12 C8 11, 7 15, 11 17 L27 24"
+            fill="#fb7185"
+            stroke="#383e6e"
+            strokeWidth="2.4"
+            strokeLinejoin="round"
+          />
+          {/* 바구니 안에 담긴 감자튀김들 (조리 중/완성/탐 상태) */}
+          {(isCooking || isReady || isBurnt) && (
+            <g>
+              <rect x="33" y="13" width="7" height="22" rx="2.5" transform="rotate(-14 36 24)" fill={fryFill} stroke={fryStroke} strokeWidth="1.8" />
+              <rect x="43" y="10" width="7" height="24" rx="2.5" transform="rotate(-5 46 22)" fill={fryFill} stroke={fryStroke} strokeWidth="1.8" />
+              <rect x="53" y="9" width="7" height="25" rx="2.5" transform="rotate(4 56 21)" fill={fryFill} stroke={fryStroke} strokeWidth="1.8" />
+              <rect x="63" y="11" width="7" height="24" rx="2.5" transform="rotate(10 66 22)" fill={fryFill} stroke={fryStroke} strokeWidth="1.8" />
+              <rect x="72" y="14" width="7" height="21" rx="2.5" transform="rotate(16 75 24)" fill={fryFill} stroke={fryStroke} strokeWidth="1.8" />
+              <rect x="48" y="15" width="7" height="20" rx="2.5" transform="rotate(-2 51 25)" fill={isBurnt ? '#292524' : '#facc15'} stroke={fryStroke} strokeWidth="1.8" />
+              <rect x="59" y="15" width="7" height="20" rx="2.5" transform="rotate(7 62 25)" fill={isBurnt ? '#292524' : '#facc15'} stroke={fryStroke} strokeWidth="1.8" />
+            </g>
+          )}
+          {/* 철망 바구니 프레임 */}
+          <path
+            d="M27 22 L89 22 L84 42 C83 45, 80 46, 77 46 L39 46 C36 46, 33 45, 32 42 Z"
+            fill="rgba(248, 250, 252, 0.42)"
+            stroke="#475569"
+            strokeWidth="2.4"
+            strokeLinejoin="round"
+          />
+          {/* 철망 격자선 */}
+          <line x1="39" y1="22" x2="42" y2="46" stroke="#64748b" strokeWidth="1.5" />
+          <line x1="51" y1="22" x2="52" y2="46" stroke="#64748b" strokeWidth="1.5" />
+          <line x1="63" y1="22" x2="62" y2="46" stroke="#64748b" strokeWidth="1.5" />
+          <line x1="75" y1="22" x2="73" y2="46" stroke="#64748b" strokeWidth="1.5" />
+          <line x1="30" y1="31" x2="86" y2="31" stroke="#64748b" strokeWidth="1.5" />
+          <line x1="32" y1="39" x2="84" y2="39" stroke="#64748b" strokeWidth="1.5" />
+        </g>
+
+        {/* 조리 중 보글보글 기름 방울 & 김 */}
+        {isCooking && (
+          <g className="fry-bubbles">
+            <circle cx="34" cy="34" r="3.5" fill="#fef08a" stroke="#d97706" strokeWidth="1.2" className="fry-bubble fry-bubble--1" />
+            <circle cx="58" cy="30" r="4" fill="#fef9c3" stroke="#d97706" strokeWidth="1.2" className="fry-bubble fry-bubble--2" />
+            <circle cx="79" cy="35" r="3" fill="#fef08a" stroke="#d97706" strokeWidth="1.2" className="fry-bubble fry-bubble--3" />
+          </g>
+        )}
+
+        {/* 완성 반짝이 별 */}
+        {isReady && (
+          <g className="fry-sparkles">
+            <path d="M26 6 L28 11 L33 13 L28 15 L26 20 L24 15 L19 13 L24 11 Z" fill="#10b981" />
+            <path d="M92 4 L93.5 8 L97.5 9.5 L93.5 11 L92 15 L90.5 11 L86.5 9.5 L90.5 8 Z" fill="#fbbf24" stroke="#b45309" strokeWidth="0.8" />
+          </g>
+        )}
+
+        {/* 탔을 때 연기 */}
+        {isBurnt && (
+          <g className="fry-smoke">
+            <circle cx="42" cy="10" r="6" fill="#94a3b8" opacity="0.72" />
+            <circle cx="55" cy="6" r="8" fill="#64748b" opacity="0.68" />
+            <circle cx="70" cy="10" r="6.5" fill="#94a3b8" opacity="0.72" />
+          </g>
+        )}
+
+        {/* 튀김기 전면 조작 패널 */}
+        <rect
+          x="18"
+          y="55"
+          width="80"
+          height="19"
+          rx="6"
+          fill="#ffffff"
+          stroke="#383e6e"
+          strokeWidth="2.2"
+        />
+        {/* 상태 표시 LED */}
+        <circle
+          cx="30"
+          cy="64.5"
+          r="4.8"
+          fill={ledColor}
+          stroke="#383e6e"
+          strokeWidth="1.8"
+        />
+        {/* 온도 눈금 장식 */}
+        <rect x="40" y="61.5" width="28" height="6" rx="3" fill="#e2e8f0" />
+        <rect
+          x="40"
+          y="61.5"
+          width={isCooking ? 20 : isReady || isCollected ? 28 : isBurnt ? 28 : 8}
+          height="6"
+          rx="3"
+          fill={ledColor}
+        />
+        {/* 귀여운 다이얼 노브 */}
+        <circle cx="84" cy="64.5" r="5.5" fill="#fde68a" stroke="#383e6e" strokeWidth="1.8" />
+        <line x1="84" y1="64.5" x2="87" y2="61.5" stroke="#383e6e" strokeWidth="1.8" strokeLinecap="round" />
+      </g>
+
+      {/* 오른쪽: 빨간 줄무늬 감자튀김 팩 */}
+      <g transform="translate(122, 18)" opacity={isCollected ? 1 : 0.45}>
+        {/* 완성되어 담긴 바삭한 감자튀김들 */}
+        {isCollected && (
+          <g>
+            <rect x="8" y="6" width="6.5" height="28" rx="2.5" transform="rotate(-14 11 20)" fill="#fde047" stroke="#b45309" strokeWidth="1.8" />
+            <rect x="16" y="2" width="6.5" height="32" rx="2.5" transform="rotate(-5 19 18)" fill="#facc15" stroke="#b45309" strokeWidth="1.8" />
+            <rect x="24" y="1" width="6.5" height="33" rx="2.5" transform="rotate(3 27 17)" fill="#fde047" stroke="#b45309" strokeWidth="1.8" />
+            <rect x="32" y="4" width="6.5" height="30" rx="2.5" transform="rotate(11 35 19)" fill="#facc15" stroke="#b45309" strokeWidth="1.8" />
+            <rect x="39" y="8" width="6.5" height="26" rx="2.5" transform="rotate(18 42 21)" fill="#fde047" stroke="#b45309" strokeWidth="1.8" />
+            <rect x="20" y="9" width="6.5" height="24" rx="2.5" transform="rotate(-2 23 21)" fill="#fef08a" stroke="#b45309" strokeWidth="1.6" />
+            <rect x="29" y="9" width="6.5" height="24" rx="2.5" transform="rotate(6 32 21)" fill="#fef08a" stroke="#b45309" strokeWidth="1.6" />
+          </g>
+        )}
+        {/* 빨간 감자튀김 팩 본체 */}
+        <path
+          d="M6 28 Q26 35 46 28 L41 66 C40.5 69, 38 71, 35 71 L17 71 C14 71, 11.5 69, 11 66 Z"
+          fill="url(#fryBoxGrad)"
+          stroke="#383e6e"
+          strokeWidth="2.8"
+          strokeLinejoin="round"
+        />
+        {/* 흰색 줄무늬 */}
+        <path d="M16 32 L18 70" stroke="#ffffff" strokeWidth="3.5" opacity="0.9" />
+        <path d="M36 32 L34 70" stroke="#ffffff" strokeWidth="3.5" opacity="0.9" />
+        {/* 귀여운 노란 별 배지 */}
+        <circle cx="26" cy="51" r="7.5" fill="#fffbeb" stroke="#383e6e" strokeWidth="1.8" />
+        <path
+          d="M26 45.8 L27.6 49.2 L31.2 49.6 L28.5 52 L29.2 55.6 L26 53.8 L22.8 55.6 L23.5 52 L20.8 49.6 L24.4 49.2 Z"
+          fill="#f59e0b"
+        />
+        {isCollected && (
+          <path d="M48 2 L49.5 6 L53.5 7.5 L49.5 9 L48 13 L46.5 9 L42.5 7.5 L46.5 6 Z" fill="#10b981" />
+        )}
+      </g>
+    </svg>
+  );
+}

@@ -22,8 +22,9 @@ describe('dictionaryWords dataset integrity', () => {
     }
   });
 
-  it('게임에 출제되는 모든 낱말에 쌍자음(ㄲ, ㄸ, ㅃ, ㅆ, ㅉ)이 포함되지 않는다', () => {
+  it('기초 단계(쌍자음 단계 제외) 낱말에는 쌍자음(ㄲ, ㄸ, ㅃ, ㅆ, ㅉ)이 포함되지 않는다', () => {
     for (const stage of ORDERING_STAGES) {
+      if (stage.id === 'double_consonant') continue;
       for (const round of stage.rounds) {
         for (const word of round) {
           for (const ch of word) {

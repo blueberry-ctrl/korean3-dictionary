@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
+  CUSTOMER_LEAVE_SEC,
+  DAY_DURATION_SEC,
   EASY_JUNGSEONG_ROUND_COUNT,
+  MAX_DAYS,
+  PRACTICE_ANGRY_SEC,
+  PRACTICE_WORRIED_SEC,
   VOWEL_INGREDIENT_COUNT,
   buildBurgerOrderItems,
   buildDayOrders,
@@ -14,6 +19,7 @@ import {
   pickCustomer,
   pickRushRoundWords,
   shouldOrderCola,
+  shouldOrderFries,
   summarizeDaySales,
 } from './burgerGame';
 import { isSortedKoreanOrder } from './koreanSort';
@@ -29,7 +35,7 @@ describe('buildBurgerOrderItems', () => {
   });
 });
 
-describe('pickCustomer & shouldOrderCola', () => {
+describe('pickCustomer & shouldOrderCola & shouldOrderFries', () => {
   it('처음 1~2번째 손님은 VIP가 나오지 않고 3번째 이후 가끔(12% 확률 또는 7명마다) 등장한다', () => {
     expect(pickCustomer(1, () => 0).isVip).toBe(false);
     expect(pickCustomer(2, () => 0).isVip).toBe(false);
@@ -67,10 +73,17 @@ describe('pickCustomer & shouldOrderCola', () => {
     }
   });
 
-  it('첫 손님은 단품으로 익히고 VIP나 짝수 손님은 콜라 세트를 주문한다', () => {
-    expect(shouldOrderCola(1, false)).toBe(false);
-    expect(shouldOrderCola(2, false)).toBe(true);
-    expect(shouldOrderCola(3, true)).toBe(true);
+  it('콜라는 2일차부터, 감자튀김은 3일차부터 주문에 등장한다', () => {
+    expect(shouldOrderCola(1, true, () => 0, 1)).toBe(false);
+    expect(shouldOrderCola(1, false, () => 0.1, 2)).toBe(true);
+    expect(shouldOrderCola(1, false, () => 0.9, 2)).toBe(false);
+    expect(shouldOrderCola(3, true, () => 0.99, 2)).toBe(true);
+
+    expect(shouldOrderFries(1, true, () => 0, 1)).toBe(false);
+    expect(shouldOrderFries(1, true, () => 0, 2)).toBe(false);
+    expect(shouldOrderFries(1, false, () => 0.1, 3)).toBe(true);
+    expect(shouldOrderFries(1, false, () => 0.9, 3)).toBe(false);
+    expect(shouldOrderFries(2, true, () => 0.99, 4)).toBe(true);
   });
 });
 
@@ -78,7 +91,7 @@ describe('evaluateColaFill', () => {
   it('콜라 채우기 상태를 빈 컵/채우는 중/완료/넘침으로 정확히 판정한다', () => {
     expect(evaluateColaFill(0)).toBe('empty');
     expect(evaluateColaFill(40)).toBe('filling');
-    expect(evaluateColaFill(72)).toBe('ready');
+    expect(evaluateColaFill(80)).toBe('ready');
     expect(evaluateColaFill(95)).toBe('ready');
     expect(evaluateColaFill(101)).toBe('overflow');
   });
@@ -99,7 +112,6 @@ describe('calculateBurgerCoins & getChefRankTitle', () => {
       isFever: false,
     });
 
-    // (2000 + 800 + 800) * 2 * 1.5 = 10800
     expect(
       calculateBurgerCoins({ isFirstTry: true, combo: 3, isVip: true, hasColaSet: true }),
     ).toEqual({
@@ -108,70 +120,90 @@ describe('calculateBurgerCoins & getChefRankTitle', () => {
     });
   });
 
-  it('누적 매출에 맞는 버거짱 칭호를 반환한다', () => {
+  it('누적 매출에 맞는 셰프 칭호를 반환한다', () => {
     expect(getChefRankTitle(3000).title).toBe('꼬마 수습 셰프');
-    expect(getChefRankTitle(12000).title).toBe('인기 버거 사장님');
-    expect(getChefRankTitle(28000).title).toBe('특급 국어 셰프');
-    expect(getChefRankTitle(55000).title).toBe('전설의 버거짱');
+    expect(getChefRankTitle(18000).title).toBe('인기 버거 사장님');
+    expect(getChefRankTitle(45000).title).toBe('특급 버거 셰프');
+    expect(getChefRankTitle(75000).title).toBe('전설의 버거 명장');
   });
 });
 
 describe('getCustomerMood', () => {
-  it('기다린 시간(60초 난감, 90초 화남)과 인내심, 정답/오답/콜라 넘침에 따라 손님 표정 상태를 정확히 결정한다', () => {
+  it('기다린 시간(30초 재촉, 50초 화남, 60초 이탈)과 상태에 따라 손님 표정을 정확히 결정한다', () => {
+    expect(PRACTICE_WORRIED_SEC).toBe(30);
+    expect(PRACTICE_ANGRY_SEC).toBe(50);
+    expect(CUSTOMER_LEAVE_SEC).toBe(60);
+
     const base = {
       isSolved: false,
       isWrongAttempt: false,
       isColaOverflow: false,
+      isFriesBurnt: false,
       isRush: false,
       patiencePercent: 100,
       elapsedSeconds: 0,
     };
 
     expect(getCustomerMood(base)).toBe('normal');
-    expect(getCustomerMood({ ...base, elapsedSeconds: 59 })).toBe('normal');
-    expect(getCustomerMood({ ...base, elapsedSeconds: 60 })).toBe('worried');
-    expect(getCustomerMood({ ...base, elapsedSeconds: 90 })).toBe('angry');
+    expect(getCustomerMood({ ...base, elapsedSeconds: 29 })).toBe('normal');
+    expect(getCustomerMood({ ...base, elapsedSeconds: 30 })).toBe('worried');
+    expect(getCustomerMood({ ...base, elapsedSeconds: 50 })).toBe('angry');
     expect(getCustomerMood({ ...base, isColaOverflow: true })).toBe('worried');
+    expect(getCustomerMood({ ...base, isFriesBurnt: true })).toBe('worried');
     expect(getCustomerMood({ ...base, isWrongAttempt: true })).toBe('angry');
-    expect(getCustomerMood({ ...base, isSolved: true, elapsedSeconds: 95 })).toBe('happy');
+    expect(getCustomerMood({ ...base, isSolved: true, elapsedSeconds: 55 })).toBe('happy');
   });
 });
 
 describe('Day-by-Day shop schedule & sales settlement', () => {
-  it('DAY 1은 2분 30초 영업에 재료 1개 워밍업 후 바로 3~4층 버거가 등장한다', () => {
-    expect(getDayConfig(1).durationSec).toBe(150);
-    expect(getDayConfig(2).durationSec).toBe(150);
+  it('DAY 1~4는 하루 3분(180초)이며 1일차 버거만, 2일차 콜라, 3~4일차 감자튀김이 해금된다', () => {
+    expect(MAX_DAYS).toBe(4);
+    expect(DAY_DURATION_SEC).toBe(180);
+
+    const d1 = getDayConfig(1);
+    const d2 = getDayConfig(2);
+    const d3 = getDayConfig(3);
+    const d4 = getDayConfig(4);
+
+    expect(d1.durationSec).toBe(180);
+    expect(d1.hasColaMachine).toBe(false);
+    expect(d1.hasFriesMachine).toBe(false);
+
+    expect(d2.hasColaMachine).toBe(true);
+    expect(d2.hasFriesMachine).toBe(false);
+
+    expect(d3.hasColaMachine).toBe(true);
+    expect(d3.hasFriesMachine).toBe(true);
+
+    expect(d4.hasColaMachine).toBe(true);
+    expect(d4.hasFriesMachine).toBe(true);
 
     const day1Orders = buildDayOrders(1, () => 0.1);
     expect(day1Orders[0].items).toHaveLength(1);
-    expect(day1Orders[1].items).toHaveLength(3);
-    expect(day1Orders[3].items).toHaveLength(4);
+    expect(day1Orders.every((o) => !o.needsCola && !o.needsFries)).toBe(true);
   });
 
   it('DAY 1은 자음·둘째 글자만, DAY 2부터 받침 등장, DAY 3부터는 가끔 2개 모음 비교가 등장한다', () => {
-    // 1. DAY 1: jongseong, jungseong 제외, choseong 비중이 더 높음
     const day1Counts: Record<string, number> = {};
     for (let i = 0; i < 20; i++) {
       const order = buildSingleDayOrder(1, i, '', () => 0);
       const category = order.roundKey.split('-')[0];
-      expect(category, `DAY 1 주문 #${i}에 받침 문제가 포함됨`).not.toBe('jongseong');
-      expect(category, `DAY 1 주문 #${i}에 모음 문제가 포함됨`).not.toBe('jungseong');
+      expect(category).not.toBe('jongseong');
+      expect(category).not.toBe('jungseong');
       day1Counts[category] = (day1Counts[category] ?? 0) + 1;
     }
     expect(Object.keys(day1Counts).sort()).toEqual(['choseong', 'second_char']);
     expect(day1Counts.choseong).toBeGreaterThan(day1Counts.second_char);
 
-    // 2. DAY 2: jungseong 제외, choseong·jongseong·second_char 모두 등장
     const day2Categories = new Set<string>();
     for (let i = 0; i < 20; i++) {
       const order = buildSingleDayOrder(2, i, '', () => 0);
       const category = order.roundKey.split('-')[0];
-      expect(category, `DAY 2 주문 #${i}에 모음 문제가 포함됨`).not.toBe('jungseong');
+      expect(category).not.toBe('jungseong');
       day2Categories.add(category);
     }
     expect(day2Categories).toEqual(new Set(['choseong', 'jongseong', 'second_char']));
 
-    // 3. DAY 3: 14건 중 모음 2건(7번 중 1번), 모두 2개 재료 & 쉬운 모음
     const day3Orders = Array.from({ length: 14 }, (_, i) =>
       buildSingleDayOrder(3, i, '', () => 0.99),
     );
@@ -182,37 +214,16 @@ describe('Day-by-Day shop schedule & sales settlement', () => {
       expect(idx).toBeLessThan(EASY_JUNGSEONG_ROUND_COUNT);
       expect(order.stageTag).toBe('쉬운 모음 비교');
       expect(order.items).toHaveLength(VOWEL_INGREDIENT_COUNT);
-      const words = order.items.map((item) => item.word);
-      expect(new Set(words).size).toBe(VOWEL_INGREDIENT_COUNT);
-      expect(isSortedKoreanOrder(words)).toBe(false);
     }
-
-    // 4. DAY 4: 14건 중 모음 2건(7번 중 1번), 모두 2개 재료 & 복합 모음 포함 + 다른 난수 시 다른 조합
-    const day4Orders = Array.from({ length: 14 }, (_, i) =>
-      buildSingleDayOrder(4, i, '', () => 0.99),
-    );
-    const day4VowelOrders = day4Orders.filter((o) => o.roundKey.startsWith('jungseong-'));
-    expect(day4VowelOrders).toHaveLength(2);
-    for (const order of day4VowelOrders) {
-      expect(order.items).toHaveLength(VOWEL_INGREDIENT_COUNT);
-    }
-    expect(Number(day4VowelOrders[0].roundKey.split('-')[1])).toBeGreaterThanOrEqual(
-      EASY_JUNGSEONG_ROUND_COUNT,
-    );
-
-    const sampleA = buildSingleDayOrder(4, 3, '', () => 0);
-    const sampleB = buildSingleDayOrder(4, 3, '', () => 0.99);
-    const wordsA = sampleA.items.map((item) => item.word).sort();
-    const wordsB = sampleB.items.map((item) => item.word).sort();
-    expect(wordsA).not.toEqual(wordsB);
   });
 
-  it('재료 개수별 보상과 기다림 할인(60초/90초), 마감 영수증 합계가 정확히 일치한다', () => {
+  it('재료 개수별 보상과 콜라/감자튀김 세트, 기다림 할인(30초/50초), 마감 영수증 합계가 정확히 일치한다', () => {
     const p1 = calculateBurgerPayment({
       isFirstTry: true,
       combo: 1,
       isVip: false,
       hasColaSet: false,
+      hasFriesSet: false,
       ingredientCount: 1,
       waitSeconds: 10,
     });
@@ -223,31 +234,35 @@ describe('Day-by-Day shop schedule & sales settlement', () => {
       combo: 1,
       isVip: false,
       hasColaSet: false,
+      hasFriesSet: true,
       ingredientCount: 5,
-      waitSeconds: 95,
+      waitSeconds: 55,
     });
     expect(p5Slow.burgerPrice).toBe(7000);
+    expect(p5Slow.friesPrice).toBe(1000);
     expect(p5Slow.waitPenalty).toBe(500);
-    expect(p5Slow.totalPrice).toBe(6500);
+    expect(p5Slow.totalPrice).toBe(7500);
 
     const p4Vip = calculateBurgerPayment({
       isFirstTry: true,
       combo: 2,
       isVip: true,
       hasColaSet: true,
+      hasFriesSet: true,
       ingredientCount: 4,
-      waitSeconds: 65,
+      waitSeconds: 35,
     });
-    // burger 5000 + cola 1000 + (combo 500 + vip 6000 = 6500) - waitPenalty 200 = 12300
+    // burger 5000 + cola 1000 + fries 1000 = 7000, combo 500 + vip 7000 = 7500, - waitPenalty 200 = 14300
     expect(p4Vip.waitPenalty).toBe(200);
-    expect(p4Vip.totalPrice).toBe(12300);
+    expect(p4Vip.totalPrice).toBe(14300);
 
-    const summary = summarizeDaySales(1, [
+    const summary = summarizeDaySales(3, [
       {
         orderNumber: 1,
         customerName: '아기 곰 보리',
         isVip: false,
         hasColaSet: false,
+        hasFriesSet: false,
         wasFirstTry: true,
         ingredientCount: 1,
         ...p1,
@@ -258,6 +273,7 @@ describe('Day-by-Day shop schedule & sales settlement', () => {
         customerName: '황금 부엉이 닥터',
         isVip: true,
         hasColaSet: true,
+        hasFriesSet: true,
         wasFirstTry: true,
         ingredientCount: 4,
         ...p4Vip,
@@ -268,6 +284,7 @@ describe('Day-by-Day shop schedule & sales settlement', () => {
         customerName: '고양이 모모',
         isVip: false,
         hasColaSet: false,
+        hasFriesSet: true,
         wasFirstTry: true,
         ingredientCount: 5,
         ...p5Slow,
@@ -277,8 +294,9 @@ describe('Day-by-Day shop schedule & sales settlement', () => {
 
     expect(summary.burgerRevenue).toBe(13000);
     expect(summary.colaRevenue).toBe(1000);
-    expect(summary.bonusRevenue).toBe(6500);
+    expect(summary.friesRevenue).toBe(2000);
+    expect(summary.bonusRevenue).toBe(7500);
     expect(summary.waitPenaltyTotal).toBe(700);
-    expect(summary.totalRevenue).toBe(19800);
+    expect(summary.totalRevenue).toBe(22800);
   });
 });

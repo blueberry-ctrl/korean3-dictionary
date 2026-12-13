@@ -1,270 +1,348 @@
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import {
   BookMarked,
-  CalendarDays,
   Lock,
+  Music,
   Play,
-  RotateCcw,
-  Star,
-  Store,
-  Users,
+  Settings,
   Volume2,
   VolumeX,
+  Wrench,
+  X,
 } from 'lucide-react';
-import { CHEF_MASCOT } from '../data/burgerShopData';
-import { getChefRankTitle, getDayConfig } from '../logic/burgerGame';
+import { CHEF_MASCOT, SHOP_BG_IMAGE } from '../data/burgerShopData';
+import type { ShopHighScores } from '../App';
 
-export interface DayRecord {
-  dayNumber: number;
-  bestRevenue: number;
-  stars: number;
-  servedCount: number;
-}
+const DEV_MODE_PIN = '0319';
+
+const DEV_DAY_ITEMS = [
+  { day: 1, title: 'DAY 1', desc: '버거만 조리' },
+  { day: 2, title: 'DAY 2', desc: '+ 콜라 기계' },
+  { day: 3, title: 'DAY 3', desc: '+ 감자튀김 기계' },
+  { day: 4, title: 'DAY 4', desc: '최종일 (풀세트)' },
+] as const;
 
 interface BurgerShopHomeProps {
-  currentDay: number;
-  totalCoins: number;
-  totalBurgersSold: number;
-  dayRecords: Record<number, DayRecord>;
-  soundEnabled: boolean;
-  onToggleSound: () => void;
-  onStartDay: (dayNumber: number) => void;
-  onResetShop: () => void;
+  bgmEnabled: boolean;
+  sfxEnabled: boolean;
+  devMode: boolean;
+  highScores: ShopHighScores;
+  onToggleBgm: () => void;
+  onToggleSfx: () => void;
+  onStartGame: () => void;
+  onUnlockDevMode: () => void;
+  onDisableDevMode: () => void;
+  onSelectDevDay: (dayNumber: number) => void;
   onOpenChart: () => void;
 }
 
 export function BurgerShopHome({
-  currentDay,
-  totalCoins,
-  totalBurgersSold,
-  dayRecords,
-  soundEnabled,
-  onToggleSound,
-  onStartDay,
-  onResetShop,
+  bgmEnabled,
+  sfxEnabled,
+  devMode,
+  highScores,
+  onToggleBgm,
+  onToggleSfx,
+  onStartGame,
+  onUnlockDevMode,
+  onDisableDevMode,
+  onSelectDevDay,
   onOpenChart,
 }: BurgerShopHomeProps) {
-  const [confirmReset, setConfirmReset] = useState(false);
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [isDevModalOpen, setIsDevModalOpen] = useState(false);
+  const [pinInput, setPinInput] = useState('');
+  const [pinError, setPinError] = useState(false);
 
-  const todayConfig = getDayConfig(currentDay);
-  const chefRank = getChefRankTitle(totalCoins);
-  const displayDayCount = Math.max(4, currentDay + 1);
-  const dayNumbers = Array.from({ length: displayDayCount }, (_, idx) => idx + 1);
-  const hasProgress = currentDay > 1 || totalCoins > 0;
+  const handleOpenDevModal = () => {
+    setPinInput('');
+    setPinError(false);
+    setIsDevModalOpen(true);
+  };
+
+  const handleSubmitPin = (e: FormEvent) => {
+    e.preventDefault();
+    if (pinInput.trim() === DEV_MODE_PIN) {
+      setPinError(false);
+      setPinInput('');
+      onUnlockDevMode();
+    } else {
+      setPinError(true);
+      setPinInput('');
+    }
+  };
 
   return (
-    <main className="app-shell">
-      <header className="shop-hero">
-        <div className="shop-awning" aria-hidden="true" />
+    <main
+      className="title-screen"
+      style={{ backgroundImage: `url(${SHOP_BG_IMAGE})` }}
+    >
+      <div className="title-screen-backdrop" aria-hidden="true" />
 
-        <div className="hero-top-bar">
-          <div className="score-pills-row">
-            <div className="coin-pill" aria-label={`누적 총 매출 ${totalCoins}원`}>
-              <span aria-hidden="true">🏦</span>
-              <span>누적 {totalCoins.toLocaleString()}원</span>
-            </div>
-            <div className="total-stars-pill" aria-label={`총 판매 버거 ${totalBurgersSold}개`}>
-              <span aria-hidden="true">🍔</span>
-              <span>판매 {totalBurgersSold}개</span>
-            </div>
-            <div className="record-pill" aria-label={`셰프 등급 ${chefRank.title}`}>
-              <span aria-hidden="true">{chefRank.emoji}</span>
-              <span>{chefRank.title}</span>
-            </div>
-          </div>
+      <section className="title-card" aria-label="토토의 차곡차곡 버거가게 타이틀 화면">
+        <div className="title-awning" aria-hidden="true" />
 
-          <div className="header-btn-row">
-            <button
-              type="button"
-              id="home-sound-toggle"
-              className="btn-secondary"
-              onClick={onToggleSound}
-              aria-label={soundEnabled ? '효과음 끄기' : '효과음 켜기'}
-            >
-              {soundEnabled ? <Volume2 size={18} /> : <VolumeX size={18} />}
-              <span>{soundEnabled ? '소리 켜짐' : '무음'}</span>
-            </button>
-            <button
-              type="button"
-              id="home-open-chart-btn"
-              className="btn-secondary"
-              onClick={onOpenChart}
-            >
-              <BookMarked size={18} />
-              <span>가나다 순서표</span>
-            </button>
-          </div>
+        <div className="title-mascot-wrap">
+          <img
+            src={CHEF_MASCOT.imageSrc}
+            alt="토토 셰프 아기 토끼 요리사"
+            className="title-mascot-img"
+          />
         </div>
 
-        <div className="shop-hero-body">
-          <div className="chef-portrait-frame">
-            <img
-              src={CHEF_MASCOT.imageSrc}
-              alt="토토 셰프 아기 토끼 요리사"
-              className="character-img"
-            />
-          </div>
+        <span className="title-badge">🍔 3학년 국어사전 요리 게임</span>
+        <h1 className="title-logo">토토의 차곡차곡 버거가게</h1>
+        <p className="title-tagline">
+          재료를 가나다순으로 쌓아 멋진 버거 가게를 운영해 봐요!
+        </p>
 
-          <div className="shop-hero-copy">
-            <span className="shop-sign-tag">🍔 3학년 국어사전 버거 가게 타이쿤</span>
-            <h1 className="hero-title">버거짱! 가나다 햄버거 가게</h1>
-            <p className="hero-subtitle">
-              매일 찾아오는 동물 손님들에게 <strong>아래빵 → 가나다순 재료 → 윗빵</strong>과{' '}
-              <strong>시원한 콜라</strong>를 서빙하고, 하루가 끝나면 영수증으로 판매 요금을 정산해요!
-            </p>
+        {(highScores.bestTotalCoins > 0 || highScores.bestDay > 0) && (
+          <div className="title-highscore-pill" aria-label="내 최고 기록">
+            <span>🏆 최고 누적 매출 <strong>{highScores.bestTotalCoins.toLocaleString()}원</strong></span>
+            {highScores.bestDay > 0 && (
+              <>
+                <span className="title-highscore-sep">·</span>
+                <span>최장 <strong>DAY {highScores.bestDay}</strong></span>
+              </>
+            )}
           </div>
+        )}
+
+        <div className="title-actions">
+          <button
+            type="button"
+            id="start-game-btn"
+            className="title-btn-start"
+            onClick={onStartGame}
+          >
+            <Play size={22} fill="currentColor" />
+            <span>게임 시작하기</span>
+          </button>
+
+          <button
+            type="button"
+            id="open-settings-btn"
+            className="title-btn-settings"
+            onClick={() => setIsSettingsOpen(true)}
+          >
+            <Settings size={20} />
+            <span>설정</span>
+          </button>
         </div>
-      </header>
 
-      {/* 오늘 영업 시작 메인 카드 (DAY N) */}
-      <section aria-label="오늘의 영업 시작">
-        <button
-          type="button"
-          id="start-day-btn"
-          className="day-open-card"
-          onClick={() => onStartDay(currentDay)}
-        >
-          <div className="day-open-left">
-            <div className="day-open-tags">
-              <span className="day-tag-pill day-tag-pill--day">
-                <Store size={15} />
-                <span>DAY {todayConfig.dayNumber}</span>
-              </span>
-              <span className="day-tag-pill day-tag-pill--guests">
-                <Users size={15} />
-                <span>⏱️ 하루 2분 30초 영업</span>
-              </span>
-              <span className="day-tag-pill day-tag-pill--goal">
-                <span>🎯 목표 {todayConfig.targetSales.toLocaleString()}원</span>
-              </span>
-            </div>
-
-            <h2 className="day-open-title">
-              ☀️ DAY {todayConfig.dayNumber} · {todayConfig.title}
-            </h2>
-            <p className="day-open-desc">{todayConfig.subtitle}</p>
-          </div>
-
-          <span className="day-open-cta">
-            <Play size={20} fill="currentColor" />
-            <span>DAY {todayConfig.dayNumber} 가게 문 열기!</span>
-          </span>
-        </button>
+        <div className="title-dev-row">
+          <button
+            type="button"
+            id="open-dev-mode-btn"
+            className={`title-dev-trigger ${devMode ? 'title-dev-trigger--active' : ''}`}
+            onClick={handleOpenDevModal}
+          >
+            <Wrench size={13} />
+            <span>{devMode ? '개발자 모드 ON (DAY 이동)' : '개발자 모드'}</span>
+          </button>
+        </div>
       </section>
 
-      {/* 데이별 영업 일지 */}
-      <section className="practice-section" aria-label="가게 영업 일지">
-        <div className="section-label-row">
-          <h2 className="section-label">
-            <CalendarDays size={19} />
-            <span>📅 가게 영업 일지 (DAY 1 ~ DAY {displayDayCount})</span>
-          </h2>
+      {isSettingsOpen && (
+        <div
+          className="modal-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="settings-modal-title"
+          onClick={() => setIsSettingsOpen(false)}
+        >
+          <div className="settings-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="settings-modal-header">
+              <h2 id="settings-modal-title" className="settings-modal-title">
+                <Settings size={20} />
+                <span>게임 설정</span>
+              </h2>
+              <button
+                type="button"
+                className="icon-btn"
+                onClick={() => setIsSettingsOpen(false)}
+                aria-label="설정 닫기"
+              >
+                <X size={18} />
+              </button>
+            </div>
 
-          {hasProgress && (
-            <div className="reset-shop-wrap">
-              {confirmReset ? (
-                <>
-                  <span className="reset-confirm-text">DAY 1부터 새로 열까요?</span>
+            <div className="settings-list">
+              <div className="settings-row">
+                <div className="settings-row-info">
+                  <span className="settings-row-label">
+                    <Music size={18} />
+                    <span>배경음악 (BGM)</span>
+                  </span>
+                  <span className="settings-row-desc">
+                    가게 배경음악만 따로 켜거나 끌 수 있어요.
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  id="settings-bgm-toggle"
+                  className={`settings-switch ${bgmEnabled ? 'settings-switch--on' : ''}`}
+                  onClick={onToggleBgm}
+                  aria-pressed={bgmEnabled}
+                >
+                  {bgmEnabled ? '켜짐' : '꺼짐'}
+                </button>
+              </div>
+
+              <div className="settings-row">
+                <div className="settings-row-info">
+                  <span className="settings-row-label">
+                    {sfxEnabled ? <Volume2 size={18} /> : <VolumeX size={18} />}
+                    <span>효과음 (SFX)</span>
+                  </span>
+                  <span className="settings-row-desc">
+                    재료 소리, 서빙 벨, 마감 종소리를 켜거나 꺼요.
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  id="settings-sfx-toggle"
+                  className={`settings-switch ${sfxEnabled ? 'settings-switch--on' : ''}`}
+                  onClick={onToggleSfx}
+                  aria-pressed={sfxEnabled}
+                >
+                  {sfxEnabled ? '켜짐' : '꺼짐'}
+                </button>
+              </div>
+            </div>
+
+            <div className="settings-footer">
+              <button
+                type="button"
+                id="settings-open-chart-btn"
+                className="btn-secondary"
+                onClick={() => {
+                  setIsSettingsOpen(false);
+                  onOpenChart();
+                }}
+              >
+                <BookMarked size={18} />
+                <span>가나다 순서표 보기</span>
+              </button>
+              <button
+                type="button"
+                className="btn-primary"
+                onClick={() => setIsSettingsOpen(false)}
+              >
+                <span>확인</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {isDevModalOpen && (
+        <div
+          className="modal-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="dev-modal-title"
+          onClick={() => setIsDevModalOpen(false)}
+        >
+          <div className="settings-modal dev-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="settings-modal-header">
+              <h2 id="dev-modal-title" className="settings-modal-title">
+                <Wrench size={20} />
+                <span>개발자 모드</span>
+              </h2>
+              <button
+                type="button"
+                className="icon-btn"
+                onClick={() => setIsDevModalOpen(false)}
+                aria-label="개발자 모드 닫기"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            {!devMode ? (
+              <form className="dev-pin-form" onSubmit={handleSubmitPin}>
+                <p className="dev-pin-desc">
+                  <Lock size={15} />
+                  <span>선생님·개발자용 비밀번호(4자리)를 입력해 주세요.</span>
+                </p>
+                <input
+                  type="password"
+                  inputMode="numeric"
+                  maxLength={4}
+                  autoFocus
+                  value={pinInput}
+                  onChange={(e) => {
+                    setPinInput(e.target.value.replace(/[^0-9]/g, ''));
+                    if (pinError) setPinError(false);
+                  }}
+                  placeholder="비밀번호 4자리"
+                  className="dev-pin-input"
+                  aria-label="개발자 모드 비밀번호"
+                />
+                {pinError && (
+                  <p className="dev-pin-error" role="alert">
+                    비밀번호가 맞지 않아요. 다시 입력해 주세요.
+                  </p>
+                )}
+                <div className="settings-footer">
                   <button
                     type="button"
-                    id="confirm-reset-shop-btn"
-                    className="tray-mini-btn tray-mini-btn--danger"
-                    onClick={() => {
-                      onResetShop();
-                      setConfirmReset(false);
-                    }}
-                  >
-                    네, 초기화
-                  </button>
-                  <button
-                    type="button"
-                    className="tray-mini-btn"
-                    onClick={() => setConfirmReset(false)}
+                    className="btn-secondary"
+                    onClick={() => setIsDevModalOpen(false)}
                   >
                     취소
                   </button>
-                </>
-              ) : (
-                <button
-                  type="button"
-                  id="reset-shop-btn"
-                  className="tray-mini-btn"
-                  onClick={() => setConfirmReset(true)}
-                >
-                  <RotateCcw size={13} />
-                  <span>DAY 1부터 다시</span>
-                </button>
-              )}
-            </div>
-          )}
-        </div>
-
-        <div className="day-ledger-grid">
-          {dayNumbers.map((dayNum) => {
-            const cfg = getDayConfig(dayNum);
-            const record = dayRecords[dayNum];
-            const isUnlocked = dayNum <= currentDay;
-            const isCurrent = dayNum === currentDay;
-
-            return (
-              <button
-                key={dayNum}
-                type="button"
-                id={`day-card-${dayNum}`}
-                className={`day-card ${isCurrent ? 'day-card--current' : ''} ${
-                  !isUnlocked ? 'day-card--locked' : ''
-                } ${record ? 'day-card--cleared' : ''}`}
-                style={{ '--stage-accent': cfg.accentColor } as React.CSSProperties}
-                disabled={!isUnlocked}
-                onClick={() => onStartDay(dayNum)}
-              >
-                <div className="day-card-top">
-                  <span className="day-card-badge">DAY {dayNum}</span>
-                  {record ? (
-                    <div className="stage-stars" aria-label={`${record.stars}개의 별 획득`}>
-                      {[1, 2, 3].map((n) => (
-                        <Star
-                          key={n}
-                          size={17}
-                          fill={n <= record.stars ? '#f59e0b' : '#e5e7eb'}
-                          stroke={n <= record.stars ? '#d97706' : '#cbd5e1'}
-                        />
-                      ))}
-                    </div>
-                  ) : isCurrent ? (
-                    <span className="day-today-tag">오늘 영업!</span>
-                  ) : (
-                    <Lock size={16} className="day-lock-icon" />
-                  )}
+                  <button type="submit" className="btn-primary">
+                    잠금 해제
+                  </button>
                 </div>
-
-                <h3 className="day-card-title">{cfg.title}</h3>
-                <p className="day-card-meta">
-                  2분 30초 영업 · 목표 {cfg.targetSales.toLocaleString()}원
+              </form>
+            ) : (
+              <div className="dev-unlocked-body">
+                <p className="dev-unlocked-desc">
+                  원하는 날짜를 눌러 바로 이동할 수 있어요. 게임 중 상단 바에서도 DAY 1~4를 자유롭게 오갈 수 있어요!
                 </p>
-
-                <div className="day-card-footer">
-                  {record ? (
-                    <>
-                      <span className="day-revenue-tag">
-                        💰 최고 {record.bestRevenue.toLocaleString()}원
-                      </span>
-                      <span className="day-replay-pill">다시 영업</span>
-                    </>
-                  ) : isCurrent ? (
-                    <span className="day-start-inline">
-                      <Play size={14} fill="currentColor" />
-                      <span>영업 시작</span>
-                    </span>
-                  ) : (
-                    <span className="day-locked-text">이전 DAY 마감 후 오픈</span>
-                  )}
+                <div className="dev-day-grid">
+                  {DEV_DAY_ITEMS.map((item) => (
+                    <button
+                      key={item.day}
+                      type="button"
+                      className="dev-day-btn"
+                      onClick={() => {
+                        setIsDevModalOpen(false);
+                        onSelectDevDay(item.day);
+                      }}
+                    >
+                      <strong>{item.title}</strong>
+                      <span>{item.desc}</span>
+                    </button>
+                  ))}
                 </div>
-              </button>
-            );
-          })}
+                <div className="settings-footer">
+                  <button
+                    type="button"
+                    className="btn-secondary"
+                    onClick={() => {
+                      onDisableDevMode();
+                      setIsDevModalOpen(false);
+                    }}
+                  >
+                    개발자 모드 끄기
+                  </button>
+                  <button
+                    type="button"
+                    className="btn-primary"
+                    onClick={() => setIsDevModalOpen(false)}
+                  >
+                    닫기
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
-      </section>
+      )}
     </main>
   );
 }

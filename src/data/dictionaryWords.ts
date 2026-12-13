@@ -1,6 +1,6 @@
 export type WordPartOfSpeech = '명사' | '동사' | '형용사' | '부사';
 
-export type OrderingStageId = 'choseong' | 'jungseong' | 'jongseong' | 'second_char';
+export type OrderingStageId = 'choseong' | 'jungseong' | 'jongseong' | 'second_char' | 'double_consonant';
 
 export interface DictionaryWord {
   word: string;
@@ -601,6 +601,30 @@ export const DICTIONARY_WORDS: Record<string, DictionaryWord> = {
     meaning: '주황색 털에 검은 줄무늬가 있고 용맹한 큰 고양이과 동물.',
     example: '옛날이야기에는 떡을 좋아하는 호랑이가 자주 나와요.',
   },
+  까치: {
+    word: '까치',
+    pos: '명사',
+    meaning: '검은색과 흰색 깃털을 가진 새. 반가운 소식을 전해 준다고 알려져 있어요.',
+    example: '아침에 감나무 위에서 까치가 반갑게 울었어요.',
+  },
+  꼬리: {
+    word: '꼬리',
+    pos: '명사',
+    meaning: '동물의 몸 뒤쪽에 길게 나와 있는 부분.',
+    example: '강아지가 반가워서 꼬리를 살랑살랑 흔들어요.',
+  },
+  빨대: {
+    word: '빨대',
+    pos: '명사',
+    meaning: '음료수를 빨아 마실 때 쓰는 가느다란 관.',
+    example: '주스 컵에 빨대를 꽂아 시원하게 마셨어요.',
+  },
+  쌀: {
+    word: '쌀',
+    pos: '명사',
+    meaning: '벼의 껍질을 벗겨 낸 알곡. 밥을 짓는 재료예요.',
+    example: '깨끗하게 씻은 쌀로 고소한 밥을 지었어요.',
+  },
 };
 
 /**
@@ -675,6 +699,23 @@ export const ORDERING_STAGES: readonly OrderingStage[] = [
       ['나무', '나비', '나팔', '나'],
       ['모기', '모래', '모양', '모자'],
       ['가', '가구', '가방', '가을', '가족'],
+    ],
+  },
+  {
+    id: 'double_consonant',
+    level: 5,
+    title: '5단계 · 쌍자음(ㄲ·ㄸ·ㅃ·ㅆ·ㅉ) 비교',
+    routeName: '쌍자음 언덕 노선',
+    badgeTitle: '쌍자음 셰프',
+    subtitle: 'ㄱ 다음 ㄲ, ㄷ 다음 ㄸ! 쌍자음 낱말도 사전 순서대로 차곡차곡 쌓아요!',
+    ruleTip: 'ㄱ → ㄲ → ㄴ → ㄷ → ㄸ → ㄹ → ㅁ → ㅂ → ㅃ → ㅅ → ㅆ → ㅇ → ㅈ → ㅉ 순서예요.',
+    accentColor: '#9333ea',
+    rounds: [
+      ['가방', '까치', '나비', '다람쥐', '라면'],
+      ['나비', '다람쥐', '딸기', '라면', '마음'],
+      ['마음', '바다', '빵', '사자', '아기'],
+      ['바다', '사자', '쌀', '아기', '자전거'],
+      ['아기', '자전거', '짜장면', '책상', '카메라'],
     ],
   },
 ];

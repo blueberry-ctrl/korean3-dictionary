@@ -4223,3 +4223,2353 @@ body {
     width: 182px;
   }
 }
+
+
+/* ==========================================================================
+   타이틀 화면 (토토의 차곡차곡 버거가게) & 설정 모달
+   ========================================================================== */
+.title-screen {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.title-screen-backdrop {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 248, 236, 0.72) 0%,
+    rgba(255, 238, 244, 0.82) 100%
+  );
+  backdrop-filter: blur(4px);
+  z-index: 0;
+}
+
+.title-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 500px;
+  background: #fffdf9;
+  border: 4px solid #2d3556;
+  border-radius: 32px;
+  padding: 36px 28px 30px;
+  box-shadow: 0 12px 0 #2d3556, 0 22px 44px rgba(45, 53, 86, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.title-awning {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 18px;
+  background: repeating-linear-gradient(
+    90deg,
+    #ff7aa8 0px,
+    #ff7aa8 28px,
+    #fff5e4 28px,
+    #fff5e4 56px
+  );
+  border-bottom: 3px solid #2d3556;
+}
+
+.title-mascot-wrap {
+  width: 176px;
+  height: 176px;
+  margin-top: 8px;
+  margin-bottom: 12px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 50% 45%, #ffffff 60%, #ffeef4 100%);
+  border: 4px solid #2d3556;
+  box-shadow: 0 6px 0 rgba(45, 53, 86, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.title-mascot-img {
+  width: 92%;
+  height: 92%;
+  object-fit: contain;
+}
+
+.title-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: #fff1f5;
+  border: 2px solid #ff8fb3;
+  color: #be185d;
+  font-size: 13.5px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.title-logo {
+  font-family: 'Jua', 'Noto Sans KR', sans-serif;
+  font-size: clamp(28px, 6vw, 40px);
+  line-height: 1.2;
+  color: #2d3556;
+  margin: 0 0 10px;
+  letter-spacing: -0.5px;
+  text-shadow: 0 2px 0 #fde68a;
+}
+
+.title-tagline {
+  font-size: 15px;
+  font-weight: 600;
+  color: #5b6482;
+  margin: 0 0 26px;
+  line-height: 1.5;
+}
+
+.title-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.title-btn-start {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 24px;
+  border-radius: 20px;
+  border: 3.5px solid #2d3556;
+  background: linear-gradient(180deg, #ff85b3 0%, #f43f7d 100%);
+  color: #ffffff;
+  font-family: 'Jua', 'Noto Sans KR', sans-serif;
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #2d3556;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.title-btn-start:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 #2d3556;
+}
+
+.title-btn-start:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #2d3556;
+}
+
+.title-btn-settings {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 20px;
+  border-radius: 18px;
+  border: 3px solid #2d3556;
+  background: #ffffff;
+  color: #2d3556;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #2d3556;
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+
+.title-btn-settings:hover {
+  background: #fff7ed;
+}
+
+.title-btn-settings:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #2d3556;
+}
+
+/* 설정 모달 */
+.settings-modal {
+  width: 100%;
+  max-width: 420px;
+  background: #fffdf9;
+  border: 3.5px solid #2d3556;
+  border-radius: 26px;
+  padding: 22px;
+  box-shadow: 0 10px 0 #2d3556, 0 20px 40px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.settings-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.settings-modal-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  font-weight: 800;
+  color: #2d3556;
+  margin: 0;
+}
+
+.settings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+}
+
+.settings-row-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: left;
+}
+
+.settings-row-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #1e293b;
+}
+
+.settings-row-desc {
+  font-size: 12.5px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.settings-switch {
+  flex-shrink: 0;
+  min-width: 68px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 2.5px solid #94a3b8;
+  background: #e2e8f0;
+  color: #475569;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.settings-switch--on {
+  border-color: #059669;
+  background: #10b981;
+  color: #ffffff;
+}
+
+.settings-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   게임 상단 BGM 분리 토글 버튼
+   ========================================================================== */
+.btn-audio-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 11px;
+  border-radius: 12px;
+  border: 2px solid #2d3556;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-audio-pill--off {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+  color: #64748b;
+  text-decoration: line-through;
+}
+
+.icon-btn--muted {
+  background: #f1f5f9 !important;
+  color: #64748b !important;
+  border-color: #94a3b8 !important;
+}
+
+/* ==========================================================================
+   마감 30초 전 종소리 알림 팝업 & 새 기계 오픈 배너
+   ========================================================================== */
+.closing-soon-popup {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 22px;
+  border-radius: 20px;
+  border: 3.5px solid #991b1b;
+  background: linear-gradient(180deg, #fff1f2 0%, #ffe4e6 100%);
+  color: #991b1b;
+  box-shadow: 0 8px 0 rgba(153, 27, 27, 0.25), 0 14px 30px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  animation: closing-pop-in 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  text-align: left;
+}
+
+.closing-bell-icon {
+  flex-shrink: 0;
+  color: #dc2626;
+  animation: bell-ring-shake 0.55s ease-in-out infinite;
+}
+
+.closing-soon-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.closing-soon-copy strong {
+  font-size: 17px;
+  font-weight: 900;
+  color: #b91c1c;
+}
+
+.closing-soon-copy span {
+  font-size: 13px;
+  font-weight: 700;
+  color: #7f1d1d;
+}
+
+@keyframes closing-pop-in {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -18px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+@keyframes bell-ring-shake {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-18deg); }
+  40% { transform: rotate(16deg); }
+  60% { transform: rotate(-12deg); }
+  80% { transform: rotate(10deg); }
+}
+
+.day-unlock-banner {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 55;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 3px solid #2d3556;
+  background: linear-gradient(180deg, #fef9c3 0%, #fde68a 100%);
+  color: #2d3556;
+  font-size: 13.5px;
+  font-weight: 800;
+  box-shadow: 0 5px 0 #2d3556, 0 10px 22px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  white-space: nowrap;
+  max-width: 92%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   기계 컬럼 & 감자튀김 기계 (DAY 3 ~ DAY 4)
+   ========================================================================== */
+.machines-column {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  height: 100%;
+}
+
+.fries-machine {
+  flex: 1;
+  min-height: 0;
+  border-radius: 18px;
+  padding: 9px 11px;
+  background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+  border: 3px solid #f59e0b;
+  box-shadow: 0 4px 0 #b45309;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.fries-machine--inactive {
+  border-color: #94a3b8;
+  box-shadow: 0 4px 0 #64748b;
+  background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+  opacity: 0.78;
+}
+
+.fries-machine--ready {
+  border-color: #10b981;
+  box-shadow: 0 4px 0 #047857, 0 0 0 3px rgba(16, 185, 129, 0.28);
+  animation: fries-ready-pulse 0.85s ease-in-out infinite;
+}
+
+.fries-machine--burnt {
+  border-color: #ef4444;
+  box-shadow: 0 4px 0 #b91c1c;
+  background: linear-gradient(180deg, #fef2f2 0%, #fee2e2 100%);
+}
+
+@keyframes fries-ready-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.018); }
+}
+
+.fries-machine-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.fries-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #92400e;
+}
+
+.fries-status-tag {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #fde68a;
+  color: #78350f;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.fries-status-tag--ready {
+  background: #10b981;
+  color: #ffffff;
+}
+
+.fries-status-tag--collected {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.fries-status-tag--burnt {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.fries-fryer-bay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 4px 6px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 2px solid #fde68a;
+}
+
+.fries-basket-icon {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.fries-progress-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+  border: 1.5px solid #cbd5e1;
+}
+
+.fries-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.1s linear;
+  background: linear-gradient(90deg, #fbbf24, #f59e0b);
+}
+
+.fries-progress-fill--ready {
+  background: linear-gradient(90deg, #10b981, #34d399);
+}
+
+.fries-progress-fill--collected {
+  background: #059669;
+}
+
+.fries-progress-fill--burnt {
+  background: #ef4444;
+}
+
+.fries-action-btn {
+  width: 100%;
+  padding: 7px 6px;
+  border-radius: 11px;
+  border: 2.5px solid #b45309;
+  background: linear-gradient(180deg, #fcd34d 0%, #f59e0b 100%);
+  color: #451a03;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  line-height: 1.2;
+}
+
+.fries-action-btn--ready {
+  border-color: #047857;
+  background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+  color: #ffffff;
+}
+
+.fries-action-btn--burnt {
+  border-color: #991b1b;
+  background: linear-gradient(180deg, #f87171 0%, #dc2626 100%);
+  color: #ffffff;
+}
+
+.fries-action-btn:disabled {
+  opacity: 0.68;
+  cursor: not-allowed;
+}
+
+/* 1일차(버거만) / 2일차(콜라만) / 3~4일차(콜라+감자튀김) 반응형 사이드 스테이션 */
+@media (min-width: 768px) {
+  .app-shell--game .jjang-side-station--burger-only {
+    grid-template-columns: 1fr;
+  }
+
+  .app-shell--game .jjang-side-station--cola-only {
+    grid-template-columns: 1.15fr 0.9fr;
+  }
+
+  .app-shell--game .jjang-side-station--both {
+    grid-template-columns: 1.25fr 0.85fr;
+  }
+
+  .app-shell--game .jjang-side-station--both .machines-column {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .app-shell--game .jjang-side-station--both .cola-machine {
+    flex: 1.05 1 0;
+    padding: 7px 9px;
+    gap: 4px;
+  }
+
+  .app-shell--game .jjang-side-station--both .cola-cup {
+    width: 54px;
+    height: min(68px, 86%);
+  }
+
+  .app-shell--game .jjang-side-station--both .cola-pour-btn {
+    font-size: 11.5px;
+    padding: 5px 5px;
+  }
+
+  .app-shell--game .jjang-side-station--both .fries-machine {
+    flex: 0.95 1 0;
+    padding: 7px 9px;
+    gap: 4px;
+  }
+
+  .app-shell--game .jjang-side-station--both .fries-basket-icon {
+    font-size: 18px;
+  }
+
+  .app-shell--game .jjang-side-station--both .fries-action-btn {
+    font-size: 11.5px;
+    padding: 5px 5px;
+  }
+}
+
+/* ==========================================================================
+   콜라 기계 UI 정렬·비주얼 개선 (가운데 정렬 + 투명 컵 + 성공 구간 표시)
+   ========================================================================== */
+.app-shell--game .cola-dispenser-bay,
+.cola-dispenser-bay {
+  position: relative;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-end !important;
+  justify-content: center !important;
+  padding: 20px 8px 8px !important;
+  min-height: 92px !important;
+  overflow: hidden;
+}
+
+.cola-nozzle {
+  position: absolute !important;
+  top: 0 !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: 28px !important;
+  height: 15px !important;
+  border-radius: 0 0 8px 8px !important;
+  z-index: 4;
+}
+
+.cola-stream {
+  position: absolute !important;
+  top: 14px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  bottom: 12px !important;
+  width: 8px !important;
+  background: linear-gradient(180deg, #5c2408 0%, #3b1404 100%) !important;
+  border-radius: 999px !important;
+  z-index: 2;
+}
+
+.cola-cup {
+  position: relative !important;
+  width: 68px !important;
+  height: 82px !important;
+  border-radius: 7px 7px 16px 16px !important;
+  border: 3px solid var(--sr-ink) !important;
+  border-top-width: 4px !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(241, 245, 249, 0.88) 100%) !important;
+  box-shadow: inset 4px 0 0 rgba(255, 255, 255, 0.75), 0 3px 0 rgba(56, 62, 110, 0.16) !important;
+  overflow: hidden !important;
+  z-index: 3;
+}
+
+.cola-cup--ready {
+  border-color: #10b981 !important;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.28) !important;
+}
+
+.cola-cup--overflow {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.3) !important;
+}
+
+.cola-safe-zone {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: rgba(16, 185, 129, 0.18);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.cola-liquid {
+  z-index: 2;
+}
+
+.cola-target-line {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  border-top: 2.5px dashed #10b981 !important;
+  z-index: 5 !important;
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+.cola-target-label {
+  font-size: 9px !important;
+  font-weight: 800 !important;
+  background-color: #10b981 !important;
+  color: #ffffff !important;
+  padding: 1px 4px !important;
+  border-radius: 4px !important;
+  transform: translateY(-50%) !important;
+  line-height: 1.1;
+}
+
+.cola-percent-badge {
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  transform: translateX(-50%);
+  z-index: 6;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--sr-ink);
+  font-size: 10.5px;
+  font-weight: 900;
+  line-height: 1.2;
+  pointer-events: none;
+}
+
+.cola-pour-btn {
+  min-height: 36px !important;
+  touch-action: none;
+}
+
+.cola-pour-btn--release {
+  background: linear-gradient(180deg, #34d399 0%, #059669 100%) !important;
+  color: #ffffff !important;
+  border-color: #065f46 !important;
+  box-shadow: 0 3px 0 #065f46 !important;
+  animation: fries-ready-pulse 0.6s ease-in-out infinite;
+}
+
+@media (min-width: 768px) {
+  .app-shell--game .jjang-side-station--both .cola-machine {
+    height: auto !important;
+    flex: 1.08 1 0;
+  }
+
+  .app-shell--game .jjang-side-station--both .cola-dispenser-bay {
+    min-height: 68px !important;
+    padding: 16px 6px 6px !important;
+  }
+
+  .app-shell--game .jjang-side-station--both .cola-cup {
+    width: 58px !important;
+    height: 64px !important;
+  }
+
+  .app-shell--game .jjang-side-station--both .cola-pour-btn {
+    min-height: 30px !important;
+    font-size: 11.5px !important;
+    padding: 5px 6px !important;
+  }
+}
+
+/* ==========================================================================
+   개발자 모드 (비밀번호 0319 + DAY 1~4 자유 이동)
+   ========================================================================== */
+.title-dev-row {
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+}
+
+.title-dev-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1.5px dashed rgba(56, 62, 110, 0.35);
+  background: rgba(255, 255, 255, 0.65);
+  color: rgba(56, 62, 110, 0.72);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.title-dev-trigger:hover {
+  background: #ffffff;
+  color: var(--sr-ink);
+  border-color: var(--sr-ink);
+}
+
+.title-dev-trigger--active {
+  border-style: solid;
+  border-color: #059669;
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.dev-pin-form,
+.dev-unlocked-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dev-pin-desc,
+.dev-unlocked-desc {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #475569;
+  line-height: 1.45;
+}
+
+.dev-pin-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 2.5px solid var(--sr-ink);
+  background: #ffffff;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.35em;
+  text-align: center;
+  color: var(--sr-ink);
+  outline: none;
+}
+
+.dev-pin-input:focus {
+  border-color: #ff6b9e;
+  box-shadow: 0 0 0 3px rgba(255, 107, 158, 0.25);
+}
+
+.dev-pin-error {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+  color: #dc2626;
+  text-align: center;
+}
+
+.dev-day-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.dev-day-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 12px 10px;
+  border-radius: 16px;
+  border: 2.5px solid var(--sr-ink);
+  background: linear-gradient(180deg, #fff9fb 0%, #ffe4ef 100%);
+  color: var(--sr-ink);
+  box-shadow: 0 3px 0 var(--sr-ink);
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.dev-day-btn:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(180deg, #ffffff 0%, #ffd6e7 100%);
+}
+
+.dev-day-btn strong {
+  font-family: var(--font-display);
+  font-size: 18px;
+}
+
+.dev-day-btn span {
+  font-size: 12px;
+  font-weight: 700;
+  color: #6b21a8;
+}
+
+.dev-hud-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #1e293b;
+  border: 2px solid #0f172a;
+}
+
+.dev-hud-label {
+  font-size: 10px;
+  font-weight: 900;
+  color: #34d399;
+  padding: 0 4px 0 2px;
+  letter-spacing: 0.04em;
+}
+
+.dev-hud-day-btn {
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.14);
+  color: #f8fafc;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.dev-hud-day-btn:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.dev-hud-day-btn--active {
+  background: #10b981;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   설정 / 개발자 모드 모달 오버레이 (고정 중앙 정렬 + 최상단 z-index)
+   ========================================================================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(30, 41, 59, 0.48);
+  backdrop-filter: blur(3px);
+}
+
+.settings-modal {
+  position: relative;
+  z-index: 1001;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* ==========================================================================
+   감자튀김 기계 커스텀 일러스트 & 애니메이션 스타일
+   ========================================================================== */
+.fries-machine {
+  background:
+    radial-gradient(ellipse 130% 42% at 50% 0%, rgba(255, 255, 255, 0.32) 0%, transparent 65%),
+    linear-gradient(180deg, #ffca28 0%, #f59e0b 65%, #d97706 100%) !important;
+  border: 3px solid var(--sr-ink) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 5px 0 var(--sr-ink), inset 0 0 0 3px rgba(255, 255, 255, 0.9) !important;
+}
+
+.fries-machine--inactive {
+  background: linear-gradient(180deg, #f5c969 0%, #dfa642 100%) !important;
+  opacity: 0.9 !important;
+}
+
+.fries-machine--ready {
+  border-color: #059669 !important;
+  box-shadow: 0 5px 0 #047857, inset 0 0 0 3px #ffffff, 0 0 0 4px rgba(16, 185, 129, 0.32) !important;
+}
+
+.fries-machine--burnt {
+  background: linear-gradient(180deg, #f87171 0%, #dc2626 100%) !important;
+}
+
+.fries-title {
+  color: #ffffff !important;
+  font-family: var(--font-display);
+  font-size: 15px !important;
+  text-shadow: 0 1.5px 0 rgba(92, 42, 0, 0.55);
+}
+
+.fries-status-tag {
+  background-color: #ffffff !important;
+  border: 2px solid var(--sr-ink) !important;
+  color: #92400e !important;
+}
+
+.fries-status-tag--ready {
+  background-color: #10b981 !important;
+  color: #ffffff !important;
+}
+
+.fries-status-tag--collected {
+  background-color: #c7f5e5 !important;
+  color: #065f46 !important;
+}
+
+.fries-status-tag--burnt {
+  background-color: #ffe066 !important;
+  color: #991b1b !important;
+}
+
+.fries-fryer-bay {
+  flex: 1 1 0;
+  min-height: 0;
+  background: linear-gradient(180deg, #fffdf9 0%, #fef9e7 100%) !important;
+  border: 2.5px solid var(--sr-ink) !important;
+  border-radius: 14px !important;
+  padding: 5px 7px 6px !important;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.9), inset 0 -3px 0 #fde68a;
+  gap: 4px !important;
+}
+
+.fries-machine-svg {
+  width: 100%;
+  max-width: 158px;
+  height: auto;
+  max-height: 76px;
+  display: block;
+}
+
+.fries-basket-group {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes fry-bubble-rise {
+  0% { transform: translateY(4px) scale(0.75); opacity: 0.95; }
+  70% { transform: translateY(-7px) scale(1.1); opacity: 0.9; }
+  100% { transform: translateY(-12px) scale(0.6); opacity: 0; }
+}
+
+.fry-bubble--1 {
+  animation: fry-bubble-rise 0.85s ease-in-out infinite;
+}
+
+.fry-bubble--2 {
+  animation: fry-bubble-rise 0.85s ease-in-out 0.25s infinite;
+}
+
+.fry-bubble--3 {
+  animation: fry-bubble-rise 0.85s ease-in-out 0.5s infinite;
+}
+
+@keyframes fry-sparkle-twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+.fry-sparkles {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fry-sparkle-twinkle 0.7s ease-in-out infinite;
+}
+
+.fries-action-btn {
+  border: 2.5px solid var(--sr-ink) !important;
+  border-radius: 13px !important;
+  background: linear-gradient(180deg, #ffffff 0%, #fef3c7 100%) !important;
+  color: #92400e !important;
+  box-shadow: 0 3px 0 var(--sr-ink) !important;
+}
+
+.fries-action-btn--ready {
+  background: linear-gradient(180deg, #34d399 0%, #059669 100%) !important;
+  color: #ffffff !important;
+}
+
+.fries-action-btn--burnt {
+  background: linear-gradient(180deg, #fde047 0%, #facc15 100%) !important;
+  color: #7f1d1d !important;
+}
+
+@media (min-width: 768px) {
+  .app-shell--game .jjang-side-station--both .fries-machine-svg {
+    max-height: 62px;
+  }
+}
+
+/* ==========================================================================
+   주문 없는 기계(비활성 상태) 시각적 구분 강화
+   ========================================================================== */
+.cola-machine--inactive,
+.fries-machine--inactive {
+  opacity: 0.56 !important;
+  filter: grayscale(0.55) saturate(0.65);
+  transition: opacity 0.2s ease, filter 0.2s ease;
+}
+
+/* ==========================================================================
+   감자튀김 황금 바삭존 타이밍 게이지 & 바늘 애니메이션
+   ========================================================================== */
+.fries-timing-gauge {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fries-gauge-track {
+  position: relative;
+  width: 100%;
+  height: 14px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  border: 2px solid var(--sr-ink);
+  overflow: visible;
+}
+
+.fries-gauge-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.fries-gauge-zone--crispy {
+  background: rgba(52, 211, 153, 0.52);
+}
+
+.fries-gauge-zone--perfect {
+  background: linear-gradient(90deg, #fde047 0%, #facc15 50%, #fde047 100%);
+  box-shadow: inset 0 0 0 1px rgba(180, 83, 9, 0.45);
+}
+
+.fries-gauge-zone--burn {
+  background: rgba(239, 68, 68, 0.58);
+  border-radius: 0 999px 999px 0;
+}
+
+.fries-gauge-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  border-radius: 999px 0 0 999px;
+  background: rgba(245, 158, 11, 0.48);
+  transition: width 0.05s linear;
+  pointer-events: none;
+}
+
+.fries-gauge-fill--ready {
+  background: rgba(16, 185, 129, 0.35);
+}
+
+.fries-gauge-fill--collected {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #34d399, #10b981);
+}
+
+.fries-gauge-fill--burnt {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ef4444, #991b1b);
+}
+
+.fries-gauge-needle {
+  position: absolute;
+  top: -5px;
+  width: 6px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--sr-ink);
+  border: 1.5px solid #ffffff;
+  transform: translateX(-50%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+  transition: left 0.05s linear;
+  z-index: 4;
+}
+
+.fries-gauge-needle--hot {
+  background: #059669;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.85);
+}
+
+.fries-gauge-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #64748b;
+  padding: 0 2px;
+  line-height: 1.1;
+}
+
+.fries-gauge-label--gold {
+  color: #b45309;
+  margin-left: 24%;
+}
+
+.fries-gauge-label--burn {
+  color: #dc2626;
+}
+
+.fries-action-btn--perfect {
+  background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%) !important;
+  color: #451a03 !important;
+  border-color: #92400e !important;
+  box-shadow: 0 3px 0 #92400e, 0 0 10px rgba(250, 204, 21, 0.7) !important;
+}
+
+.fries-action-btn--early {
+  animation: gentle-shake 0.35s ease;
+  background: #fee2e2 !important;
+  color: #b91c1c !important;
+}
+
+/* ==========================================================================
+   5가지 재미 요소 스타일 (목표 별점 HUD / 피크타임 / 칭찬 스탬프 / 특별 손님 / 업그레이드 상점)
+   ========================================================================== */
+.hud-goal-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #fffbeb;
+  border: 2px solid #f59e0b;
+  color: #92400e;
+  font-size: 11.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.hud-goal-pill--done {
+  background: #d1fae5;
+  border-color: #10b981;
+  color: #065f46;
+}
+
+.hud-stars-mini {
+  color: #f59e0b;
+  letter-spacing: 1px;
+  font-size: 12px;
+}
+
+.hud-peak-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ef4444, #f97316);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 900;
+  white-space: nowrap;
+  box-shadow: 0 0 10px rgba(249, 115, 22, 0.55);
+  animation: fries-ready-pulse 0.8s ease-in-out infinite;
+}
+
+.peak-time-popup {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 900;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #dc2626 0%, #f97316 100%);
+  color: #ffffff;
+  border: 3px solid #ffffff;
+  box-shadow: 0 8px 24px rgba(220, 38, 38, 0.35);
+  font-family: var(--font-display);
+  font-size: 17px;
+  white-space: nowrap;
+  animation: fries-ready-pulse 0.7s ease-in-out infinite;
+}
+
+.praise-stamp-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.praise-stamp-chip {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fef08a;
+  color: #78350f;
+  border: 2px solid #b45309;
+  font-size: 12px;
+  font-weight: 900;
+  transform: rotate(-2deg);
+  box-shadow: 0 2px 0 #b45309;
+}
+
+.vn-special-badge {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 8;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 900;
+  white-space: nowrap;
+  border: 2px solid var(--sr-ink);
+  box-shadow: 0 2px 0 var(--sr-ink);
+}
+
+.vn-special-badge--hurry {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+.vn-special-badge--critic {
+  background: #f3e8ff;
+  color: #6b21a8;
+}
+
+.bar-slot--lens {
+  border-color: #f59e0b !important;
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.45), 0 4px 0 #b45309 !important;
+  animation: fries-ready-pulse 0.9s ease-in-out infinite;
+}
+
+.bar-lens-tag {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #f59e0b;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 900;
+  white-space: nowrap;
+  border: 1.5px solid var(--sr-ink);
+  z-index: 5;
+}
+
+/* 정산 화면 업그레이드 상점 */
+.upgrade-shop-box {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #fff9fb 0%, #fff1f5 100%);
+  border: 2.5px solid var(--sr-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.upgrade-shop-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.upgrade-wallet-pill {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #fef3c7;
+  border: 2px solid #d97706;
+  color: #92400e;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.upgrade-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.upgrade-card {
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.upgrade-card--owned {
+  border-color: #10b981;
+  background: #ecfdf5;
+}
+
+.upgrade-card-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.upgrade-emoji {
+  font-size: 20px;
+}
+
+.upgrade-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--sr-ink);
+}
+
+.upgrade-desc {
+  margin: 0;
+  font-size: 11.5px;
+  color: #475569;
+  line-height: 1.35;
+}
+
+.upgrade-buy-btn {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 2px solid var(--sr-ink);
+  background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+  color: #451a03;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.upgrade-buy-btn:disabled {
+  background: #e2e8f0;
+  border-color: #94a3b8;
+  color: #64748b;
+  cursor: not-allowed;
+}
+
+.upgrade-buy-btn--owned:disabled {
+  background: #10b981;
+  border-color: #047857;
+  color: #ffffff;
+}
+
+/* 4일차 최종 엔딩 카드 */
+.final-ending-card {
+  margin-top: 14px;
+  padding: 18px 16px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 50%, #fce7f3 100%);
+  border: 3px solid var(--sr-ink);
+  text-align: center;
+  box-shadow: 0 4px 0 var(--sr-ink);
+}
+
+.final-ending-emoji {
+  font-size: 42px;
+  line-height: 1;
+}
+
+.final-ending-stars {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 900;
+  color: #b45309;
+}
+
+.final-ending-title {
+  margin: 4px 0 6px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--sr-ink);
+}
+
+.final-ending-sub {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #475569;
+}
+
+/* ==========================================================================
+   급한 손님 대화창 큰 빨간 글씨 강조 ("급해요~!")
+   ========================================================================== */
+.vn-hurry-callout {
+  display: inline-block;
+  margin-right: 6px;
+  font-family: var(--font-display);
+  font-size: 1.45em;
+  font-weight: 900;
+  color: #dc2626;
+  text-shadow: 0 2px 0 #fee2e2;
+  animation: fries-ready-pulse 0.75s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   피크타임 중앙 대형 알림 연출
+   ========================================================================== */
+.peak-time-popup {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  z-index: 950 !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 20px 36px !important;
+  border-radius: 28px !important;
+  background: linear-gradient(135deg, #dc2626 0%, #f97316 55%, #f59e0b 100%) !important;
+  border: 4px solid #ffffff !important;
+  box-shadow: 0 14px 40px rgba(220, 38, 38, 0.5), 0 0 0 6px rgba(249, 115, 22, 0.32) !important;
+  pointer-events: none;
+  text-align: center;
+  animation: peak-center-pop 2.6s ease forwards !important;
+}
+
+.peak-time-title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4.5vw, 42px);
+  line-height: 1.15;
+  color: #ffffff;
+  text-shadow: 0 3px 0 rgba(127, 29, 29, 0.65);
+  letter-spacing: 0.02em;
+}
+
+.peak-time-sub {
+  font-size: clamp(15px, 2vw, 19px);
+  font-weight: 900;
+  color: #fef08a;
+  text-shadow: 0 2px 0 rgba(127, 29, 29, 0.55);
+}
+
+@keyframes peak-center-pop {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.72); }
+  12% { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
+  22% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  82% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(0.92); }
+}
+
+/* === 1280x800 / 1280x720 / 태블릿 가로 잘림 방지 레이아웃 보정 === */
+.app-shell--game {
+  max-width: 1220px;
+}
+
+@media (min-width: 768px) and (orientation: landscape), (min-width: 900px) {
+  .app-shell--game {
+    padding: 6px 12px 8px;
+    gap: 6px;
+  }
+
+  /* 상단 HUD 헤더 1줄(최대 2줄) 슬림화 — 세로 공간 확보 */
+  .app-shell--game .game-header {
+    padding: 5px 10px !important;
+    border-radius: 18px !important;
+    gap: 6px !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+  }
+
+  .app-shell--game .game-header > .btn-ghost {
+    flex: 0 0 auto;
+    padding: 4px 10px !important;
+    font-size: 12.5px !important;
+    min-height: 30px !important;
+    white-space: nowrap;
+  }
+
+  .app-shell--game .game-progress-group {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px !important;
+    row-gap: 4px !important;
+  }
+
+  .app-shell--game .game-stage-pill,
+  .app-shell--game .hud-clock-pill,
+  .app-shell--game .hud-cash-counter,
+  .app-shell--game .hud-goal-pill,
+  .app-shell--game .hud-peak-pill,
+  .app-shell--game .hud-total-counter,
+  .app-shell--game .combo-pill {
+    padding: 3px 9px !important;
+    font-size: 12px !important;
+    line-height: 1.2 !important;
+    min-height: 28px !important;
+    white-space: nowrap;
+    box-shadow: 0 2px 0 var(--sr-ink) !important;
+  }
+
+  .app-shell--game .dev-hud-bar {
+    padding: 2px 6px !important;
+    gap: 3px !important;
+    min-height: 28px !important;
+  }
+
+  .app-shell--game .dev-hud-day-btn {
+    padding: 2px 6px !important;
+    font-size: 11px !important;
+    min-height: 22px !important;
+  }
+
+  .app-shell--game .header-btn-row {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 4px !important;
+    flex-wrap: nowrap;
+  }
+
+  .app-shell--game .header-btn-row .btn-audio-pill,
+  .app-shell--game .header-btn-row .btn-ghost,
+  .app-shell--game .header-btn-row .btn-icon-round {
+    padding: 4px 9px !important;
+    font-size: 12px !important;
+    min-height: 30px !important;
+    white-space: nowrap;
+  }
+
+  /* 콜라·감자튀김 동시 배치 시 잘림 방지 (유연한 높이 분배) */
+  .app-shell--game .jjang-side-station--both .machines-column {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow: hidden;
+  }
+
+  .app-shell--game .jjang-side-station--both .cola-machine {
+    flex: 1.05 1 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 6px 8px !important;
+    gap: 4px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+
+  .app-shell--game .jjang-side-station--both .cola-machine-header,
+  .app-shell--game .jjang-side-station--both .cola-machine-head {
+    flex: 0 0 auto;
+  }
+
+  .app-shell--game .jjang-side-station--both .cola-dispenser-bay {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    padding: 14px 6px 4px !important;
+    overflow: hidden !important;
+  }
+
+  .app-shell--game .jjang-side-station--both .cola-cup {
+    width: 56px !important;
+    height: min(64px, 92%) !important;
+  }
+
+  .app-shell--game .jjang-side-station--both .cola-pour-btn {
+    flex: 0 0 auto !important;
+    min-height: 28px !important;
+    padding: 4px 6px !important;
+    font-size: 11.5px !important;
+    line-height: 1.2 !important;
+  }
+
+  .app-shell--game .jjang-side-station--both .fries-machine {
+    flex: 0.95 1 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 6px 8px !important;
+    gap: 3px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    overflow: hidden !important;
+  }
+
+  .app-shell--game .jjang-side-station--both .fries-machine-svg {
+    max-height: 46px !important;
+    width: auto !important;
+  }
+
+  .app-shell--game .jjang-side-station--both .fries-action-btn {
+    flex: 0 0 auto !important;
+    min-height: 28px !important;
+    padding: 4px 6px !important;
+    font-size: 11.5px !important;
+  }
+
+  /* 서빙·패스 버튼 한글 단어 끊김 방지 */
+  .app-shell--game .jjang-serve-btn,
+  .app-shell--game .jjang-skip-btn {
+    word-break: keep-all;
+  }
+}
+
+/* 1280x720 등 세로가 더 낮은 화면 추가 보정 */
+@media (min-width: 768px) and (max-height: 760px) {
+  .app-shell--game .jjang-stage {
+    padding: 8px 12px 6px !important;
+    gap: 5px !important;
+  }
+
+  .app-shell--game .vn-speech-text {
+    min-height: 34px !important;
+    font-size: 14px !important;
+  }
+
+  .app-shell--game .jjang-side-station--both .cola-cup {
+    width: 50px !important;
+    height: min(52px, 90%) !important;
+  }
+
+  .app-shell--game .jjang-side-station--both .fries-machine-svg {
+    max-height: 38px !important;
+  }
+}
+
+/* === 대화창 일체형 대형 손님 대기 타이머바 === */
+.vn-patience-wrap--dialogue {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 6px;
+  padding: 5px 10px;
+  border-radius: 12px;
+  background: rgba(255, 248, 251, 0.92);
+  border: 2px solid rgba(56, 62, 110, 0.16);
+}
+
+.vn-patience-wrap--worried {
+  background: #fffbeb;
+  border-color: rgba(217, 119, 6, 0.35);
+}
+
+.vn-patience-wrap--angry {
+  background: #fff1f2;
+  border-color: rgba(225, 29, 72, 0.45);
+}
+
+.vn-patience-wrap--dialogue .vn-patience-label {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px !important;
+  font-weight: 800;
+  color: var(--sr-ink);
+  white-space: nowrap;
+}
+
+.vn-patience-label--worried {
+  color: #b45309 !important;
+}
+
+.vn-patience-label--angry {
+  color: #be123c !important;
+}
+
+.vn-patience-sec {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1.5px solid var(--sr-ink);
+  font-size: 12.5px;
+  font-weight: 900;
+  color: var(--sr-ink);
+}
+
+.vn-patience-label--angry .vn-patience-sec {
+  background: #fee2e2;
+  border-color: #e11d48;
+  color: #be123c;
+}
+
+.patience-bar-track--large {
+  flex: 1 1 auto !important;
+  width: auto !important;
+  min-width: 120px !important;
+  height: 16px !important;
+  border-radius: 999px !important;
+  background: #f1f5f9 !important;
+  border: 2.5px solid var(--sr-ink) !important;
+  box-shadow: inset 0 2px 3px rgba(56, 62, 110, 0.14);
+  overflow: hidden;
+  position: relative;
+}
+
+.patience-bar-track--large .patience-bar-fill {
+  height: 100% !important;
+  border-radius: 999px !important;
+  background: linear-gradient(90deg, #34d399 0%, #10b981 100%) !important;
+  transition: width 0.35s ease, background 0.3s ease;
+  position: relative;
+}
+
+.patience-bar-track--large .patience-bar-fill::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 6px;
+  right: 6px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.patience-bar-track--large .patience-bar-fill--worried {
+  background: linear-gradient(90deg, #fbbf24 0%, #f59e0b 100%) !important;
+}
+
+.patience-bar-track--large .patience-bar-fill--angry {
+  background: linear-gradient(90deg, #fb7185 0%, #e11d48 100%) !important;
+  animation: fries-ready-pulse 0.55s ease-in-out infinite;
+}
+
+@media (min-width: 768px) and (max-height: 760px) {
+  .vn-patience-wrap--dialogue {
+    margin-top: 4px;
+    padding: 3px 8px;
+  }
+
+  .patience-bar-track--large {
+    height: 13px !important;
+  }
+}
+
+/* === 초등학생 가독성 강화: 전체 게임 글씨 크기 확대 === */
+@media (min-width: 768px) and (orientation: landscape), (min-width: 900px) {
+  /* 1. 상단 HUD 바: 크고 선명한 글씨 */
+  .app-shell--game .game-header > .btn-ghost,
+  .app-shell--game .header-btn-row .btn-audio-pill,
+  .app-shell--game .header-btn-row .btn-ghost {
+    font-size: 14px !important;
+    padding: 5px 11px !important;
+    min-height: 34px !important;
+  }
+
+  .app-shell--game .game-stage-pill,
+  .app-shell--game .hud-clock-pill,
+  .app-shell--game .hud-cash-counter,
+  .app-shell--game .hud-goal-pill,
+  .app-shell--game .hud-peak-pill,
+  .app-shell--game .hud-total-counter,
+  .app-shell--game .combo-pill {
+    font-size: 14px !important;
+    padding: 4px 11px !important;
+    min-height: 32px !important;
+  }
+
+  /* 2. 손님 이름표 · 대사창 · 가나다순 힌트 · 타이머바 */
+  .app-shell--game .vn-nameplate-name {
+    font-size: 16px !important;
+  }
+
+  .app-shell--game .vn-nameplate-role {
+    font-size: 13px !important;
+  }
+
+  .app-shell--game .reward-preview-pill {
+    font-size: 14.5px !important;
+    padding: 4px 12px !important;
+  }
+
+  .app-shell--game .vn-speech-text {
+    font-size: 18.5px !important;
+    line-height: 1.38 !important;
+    font-weight: 700 !important;
+  }
+
+  .app-shell--game .vn-hurry-callout {
+    font-size: 24px !important;
+  }
+
+  .app-shell--game .vn-subtip {
+    font-size: 14.5px !important;
+    line-height: 1.35 !important;
+    font-weight: 700 !important;
+  }
+
+  .app-shell--game .vn-patience-wrap--dialogue .vn-patience-label {
+    font-size: 14.5px !important;
+  }
+
+  .app-shell--game .vn-patience-sec {
+    font-size: 14px !important;
+    min-width: 44px;
+    padding: 2px 8px;
+  }
+
+  /* 3. 버거 쟁반 상단 안내 · 쌓인 낱말 글씨 (가장 중요!) */
+  .app-shell--game .tray-step-badge {
+    font-size: 14.5px !important;
+    padding: 4px 12px !important;
+  }
+
+  .app-shell--game .tray-top-controls button {
+    font-size: 13.5px !important;
+    padding: 4px 10px !important;
+  }
+
+  .app-shell--game .jjang-burger-canvas .real-ingredient-word {
+    font-size: 19px !important;
+    font-weight: 900 !important;
+    letter-spacing: -0.02em;
+  }
+
+  .app-shell--game .jjang-burger-canvas[data-layers='4'] .real-ingredient-word {
+    font-size: 17px !important;
+  }
+
+  .app-shell--game .jjang-burger-canvas[data-layers='5'] .real-ingredient-word {
+    font-size: 15.5px !important;
+  }
+
+  /* 4. 콜라 · 감자튀김 기계 & 서빙 · 패스 버튼 */
+  .app-shell--game .cola-title,
+  .app-shell--game .fries-title {
+    font-size: 15px !important;
+    font-weight: 800 !important;
+  }
+
+  .app-shell--game .cola-target-badge,
+  .app-shell--game .fries-status-badge {
+    font-size: 12.5px !important;
+  }
+
+  .app-shell--game .jjang-side-station--both .cola-pour-btn,
+  .app-shell--game .jjang-side-station--both .fries-action-btn {
+    font-size: 13.5px !important;
+    font-weight: 800 !important;
+    min-height: 32px !important;
+    padding: 5px 8px !important;
+  }
+
+  .app-shell--game .jjang-serve-btn {
+    font-size: 20px !important;
+    font-weight: 900 !important;
+  }
+
+  .app-shell--game .jjang-skip-btn {
+    font-size: 14.5px !important;
+    font-weight: 800 !important;
+  }
+
+  /* 5. 하단 재료 선택 카드 (학생이 직접 보고 누르는 낱말!) */
+  .app-shell--game .bar-slot {
+    padding: 6px 8px !important;
+    gap: 4px !important;
+  }
+
+  .app-shell--game .bar-slot-label {
+    font-size: 17px !important;
+    font-weight: 900 !important;
+    line-height: 1.2 !important;
+  }
+
+  .app-shell--game .bar-slot-label--word {
+    font-size: 19px !important;
+    font-weight: 900 !important;
+  }
+
+  .app-shell--game .jjang-controls-hint {
+    font-size: 13px !important;
+    padding: 3px 10px !important;
+  }
+}
+
+/* 1280x720 등 세로가 낮은 화면에서도 글씨는 큼직하게 유지하되 여백만 미세 조정 */
+@media (min-width: 768px) and (max-height: 760px) {
+  .app-shell--game .vn-speech-text {
+    font-size: 16.5px !important;
+  }
+
+  .app-shell--game .vn-subtip {
+    font-size: 13.5px !important;
+  }
+
+  .app-shell--game .bar-slot-label--word {
+    font-size: 17px !important;
+  }
+
+  .app-shell--game .jjang-burger-canvas .real-ingredient-word {
+    font-size: 17px !important;
+  }
+}
+
+/* === 말풍선 상단 빈 공간 활용 타이머바 배치 === */
+.vn-header-chips {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.vn-patience-wrap--top {
+  width: auto !important;
+  flex: 1 1 200px;
+  max-width: 460px;
+  margin-top: 0 !important;
+  padding: 3px 10px !important;
+  gap: 8px !important;
+  border-radius: 999px !important;
+}
+
+.vn-header-chips .reward-preview-pill {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .vn-header-chips {
+    padding-left: 210px;
+    flex-wrap: nowrap;
+  }
+
+  .vn-patience-wrap--top .patience-bar-track--large {
+    height: 15px !important;
+    min-width: 110px !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .vn-header-chips {
+    margin-top: 8px;
+  }
+
+  .vn-patience-wrap--top {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+}
+
+/* === 영수증 상단 버튼 · 접이식 판매기록 · 대사칸 특수손님 배지 · 사이드전용 === */
+.complete-actions--top {
+  margin: 0 0 14px !important;
+  padding-bottom: 12px;
+  border-bottom: 2px dashed rgba(56, 62, 110, 0.16);
+}
+
+.receipt-orders-box--collapsible {
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.receipt-orders-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 16px;
+  background: #fff8fb;
+  border: none;
+  cursor: pointer;
+  color: var(--sr-ink);
+  font-family: inherit;
+  transition: background-color 0.15s ease;
+}
+
+.receipt-orders-toggle:hover {
+  background: #ffeaf3;
+}
+
+.receipt-orders-toggle-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #db2777;
+}
+
+.receipt-orders-box--collapsible .receipt-orders-list {
+  padding: 10px 14px 14px;
+  border-top: 2px dashed rgba(56, 62, 110, 0.14);
+}
+
+/* 대사칸 인라인 특수손님 배지 (캐릭터 얼굴 가리지 않음) */
+.vn-special-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  margin-right: 8px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 900;
+  vertical-align: middle;
+  border: 2px solid var(--sr-ink);
+  box-shadow: 0 2px 0 var(--sr-ink);
+}
+
+.vn-special-inline--hurry {
+  background: #fee2e2;
+  color: #dc2626;
+  border-color: #dc2626;
+  box-shadow: 0 2px 0 #b91c1c;
+}
+
+.vn-special-inline--critic {
+  background: #ede9fe;
+  color: #6d28d9;
+  border-color: #6d28d9;
+  box-shadow: 0 2px 0 #5b21b6;
+}
+
+/* 사이드 전용 주문 쟁반 안내 & 재료 바 비활성화 */
+.empty-tray-guide--side-only {
+  gap: 8px;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2.5px dashed #f59e0b;
+}
+
+.side-only-emoji {
+  font-size: 46px;
+  line-height: 1;
+}
+
+.jjang-ingredient-bar--disabled {
+  opacity: 0.42;
+  filter: grayscale(0.65);
+  pointer-events: none;
+}
+
+/* === 모음 보너스 배지 · 오답 정답 공개 · 최고 기록 배지 === */
+.vn-special-inline--vowel {
+  background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 100%);
+  color: #1d4ed8;
+  border-color: #2563eb;
+  box-shadow: 0 2px 0 #1d4ed8;
+}
+
+.wrong-answer-reveal {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1e293b;
+  border: 2.5px solid #e11d48;
+  font-size: 16px;
+  font-weight: 900;
+  box-shadow: 0 3px 0 rgba(225, 29, 72, 0.25);
+}
+
+.title-highscore-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 auto 14px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fef9c3 0%, #fde68a 100%);
+  border: 2.5px solid var(--sr-ink);
+  box-shadow: 0 3px 0 var(--sr-ink);
+  color: var(--sr-ink);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.title-highscore-sep {
+  opacity: 0.45;
+}
+
+.receipt-highscore-bar {
+  margin-top: 10px;
+  padding: 9px 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fef9c3 0%, #fffbeb 100%);
+  border: 2px solid #f59e0b;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13.5px;
+  color: #78350f;
+}
+
+.new-record-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #ef4444;
+  color: #ffffff;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 900;
+  vertical-align: middle;
+}
+
+/* === 중앙 팝업 콤보·피버 보너스 금액 표시 === */
+.coin-center-combo-bonus {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fef08a 0%, #facc15 100%);
+  color: #78350f;
+  border: 2.5px solid var(--sr-ink);
+  box-shadow: 0 3px 0 var(--sr-ink);
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.coin-center-combo-bonus--fever {
+  background: linear-gradient(135deg, #ffedd5 0%, #fb923c 100%);
+  color: #7c2d12;
+  border-color: #c2410c;
+  box-shadow: 0 3px 0 #9a3412;
+}
+
+/* 도우미 직원 호출 버튼 & 등장 연출 */
+.tray-mini-btn--helper {
+  background: linear-gradient(135deg, #fff4d6 0%, #ffe08a 100%);
+  border-color: #e69d00;
+  color: #7c4200;
+  font-weight: 800;
+  box-shadow: 0 2px 6px rgba(230, 157, 0, 0.28);
+}
+.tray-mini-btn--helper:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ffeaad 0%, #ffd25c 100%);
+  transform: translateY(-1px);
+}
+.tray-mini-btn--helper:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.jjang-burger-canvas {
+  position: relative;
+}
+
+.helper-staff-overlay {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 18;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  pointer-events: none;
+  animation: helperPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.helper-staff-bubble {
+  background: #ffffff;
+  border: 2.5px solid #f59e0b;
+  border-radius: 14px;
+  padding: 7px 12px;
+  box-shadow: 0 6px 16px rgba(120, 62, 0, 0.22);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  max-width: 210px;
+  text-align: right;
+}
+
+.helper-staff-bubble strong {
+  font-size: 0.78rem;
+  color: #b45309;
+  font-weight: 800;
+}
+
+.helper-staff-bubble span {
+  font-size: 0.92rem;
+  color: #2c1810;
+  font-weight: 800;
+  line-height: 1.3;
+  word-break: keep-all;
+}
+
+.helper-staff-avatar {
+  width: 96px;
+  height: auto;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.24));
+  animation: helperBounce 0.65s ease-in-out infinite alternate;
+}
+
+@keyframes helperPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes helperBounce {
+  from {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  to {
+    transform: translateY(-5px) rotate(2deg);
+  }
+}
+
+/* 상점 핵심 기계 (콜라 기계 / 감자튀김 기계) 강조 스타일 */
+.upgrade-card--featured {
+  position: relative;
+  background: linear-gradient(155deg, #fffbeb 0%, #fef3c7 55%, #fde68a 100%);
+  border: 2.5px solid #f59e0b;
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.28);
+  animation: featuredMachineGlow 1.9s ease-in-out infinite alternate;
+}
+
+.upgrade-featured-badge {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 900;
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-bottom: 4px;
+  box-shadow: 0 2px 6px rgba(234, 88, 12, 0.32);
+  letter-spacing: -0.01em;
+}
+
+.upgrade-buy-btn--featured {
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%) !important;
+  color: #ffffff !important;
+  border-color: #c2410c !important;
+  font-weight: 900 !important;
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.36);
+}
+
+.upgrade-buy-btn--featured:hover:not(:disabled) {
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 6px 16px rgba(234, 88, 12, 0.45);
+}
+
+@keyframes featuredMachineGlow {
+  from {
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.24);
+  }
+  to {
+    box-shadow: 0 8px 22px rgba(249, 115, 22, 0.42);
+  }
+}
+
+.complete-actions--below-shop {
+  margin-top: 14px;
+  margin-bottom: 10px;
+}
